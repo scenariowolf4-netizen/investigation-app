@@ -1,0 +1,8 @@
+{
+  "name": "AI 수사 분석",
+  "short_name": "수사AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}

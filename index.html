@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 수사 분석</title>
+
+<link rel="manifest" href="manifest.json">
+
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+<style>
+body { font-family: sans-serif; text-align: center; }
+#network { height: 400px; border:1px solid #ccc; }
+</style>
+</head>
+
+<body>
+
+<h2>🔍 AI 수사자료 분석</h2>
+
+<input type="file" id="fileInput">
+<button onclick="analyze()">분석 시작</button>
+
+<div id="network"></div>
+
+<script>
+function analyze() {
+    const file = document.getElementById("fileInput").files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const text = e.target.result;
+        const rows = text.split("\n").slice(1);
+
+        let nodes = new Set();
+        let edges = [];
+
+        rows.forEach(r => {
+            const [from,to] = r.split(",");
+            if(from && to){
+                nodes.add(from);
+                nodes.add(to);
+                edges.push({from:from, to:to});
+            }
+        });
+
+        draw([...nodes], edges);
+    };
+
+    reader.readAsText(file);
+}
+
+function draw(nodes, edges){
+    var container = document.getElementById('network');
+
+    var data = {
+        nodes: nodes.map(n => ({id:n, label:n})),
+        edges: edges
+    };
+
+    new vis.Network(container, data, {});
+}
+</script>
+
+</body>
+</html>
